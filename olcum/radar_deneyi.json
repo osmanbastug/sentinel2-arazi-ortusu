@@ -1,0 +1,129 @@
+{
+ "tur4_s0": {
+  "genel": 0.897,
+  "Ağaç_UA": 0.49,
+  "Çalılık_UA": 0.23,
+  "Çayır/otlak_UA": 0.85,
+  "Yapılaşmış_UA": 0.96,
+  "Çıplak_UA": 0.19,
+  "Ağaç_PA": 0.68,
+  "Çalılık_PA": 0.28,
+  "Çayır/otlak_PA": 0.78,
+  "Yapılaşmış_PA": 0.81,
+  "Çıplak_PA": 0.75
+ },
+ "tur4_s1": {
+  "genel": 0.889,
+  "Ağaç_UA": 0.45,
+  "Çalılık_UA": 0.17,
+  "Çayır/otlak_UA": 0.86,
+  "Yapılaşmış_UA": 0.96,
+  "Çıplak_UA": 0.27,
+  "Ağaç_PA": 0.56,
+  "Çalılık_PA": 0.28,
+  "Çayır/otlak_PA": 0.78,
+  "Yapılaşmış_PA": 0.78,
+  "Çıplak_PA": 1.0
+ },
+ "tur4_s2": {
+  "genel": 0.895,
+  "Ağaç_UA": 0.52,
+  "Çalılık_UA": 0.19,
+  "Çayır/otlak_UA": 0.85,
+  "Yapılaşmış_UA": 0.97,
+  "Çıplak_UA": 0.21,
+  "Ağaç_PA": 0.64,
+  "Çalılık_PA": 0.28,
+  "Çayır/otlak_PA": 0.79,
+  "Yapılaşmış_PA": 0.84,
+  "Çıplak_PA": 0.75
+ },
+ "tur4_topluluk": {
+  "genel": 0.904,
+  "Ağaç_UA": 0.51,
+  "Çalılık_UA": 0.25,
+  "Çayır/otlak_UA": 0.86,
+  "Yapılaşmış_UA": 0.97,
+  "Çıplak_UA": 0.23,
+  "Ağaç_PA": 0.65,
+  "Çalılık_PA": 0.28,
+  "Çayır/otlak_PA": 0.8,
+  "Yapılaşmış_PA": 0.84,
+  "Çıplak_PA": 0.75
+ },
+ "tur4r_s0": {
+  "genel": 0.894,
+  "Ağaç_UA": 0.38,
+  "Çalılık_UA": 0.18,
+  "Çayır/otlak_UA": 0.82,
+  "Yapılaşmış_UA": 0.97,
+  "Çıplak_UA": 0.3,
+  "Ağaç_PA": 0.54,
+  "Çalılık_PA": 0.26,
+  "Çayır/otlak_PA": 0.8,
+  "Yapılaşmış_PA": 0.87,
+  "Çıplak_PA": 0.75
+ },
+ "tur4r_s1": {
+  "genel": 0.876,
+  "Ağaç_UA": 0.43,
+  "Çalılık_UA": 0.18,
+  "Çayır/otlak_UA": 0.8,
+  "Yapılaşmış_UA": 0.96,
+  "Çıplak_UA": 0.16,
+  "Ağaç_PA": 0.64,
+  "Çalılık_PA": 0.28,
+  "Çayır/otlak_PA": 0.76,
+  "Yapılaşmış_PA": 0.77,
+  "Çıplak_PA": 1.0
+ },
+ "tur4r_s2": {
+  "genel": 0.889,
+  "Ağaç_UA": 0.41,
+  "Çalılık_UA": 0.2,
+  "Çayır/otlak_UA": 0.89,
+  "Yapılaşmış_UA": 0.98,
+  "Çıplak_UA": 0.11,
+  "Ağaç_PA": 0.59,
+  "Çalılık_PA": 0.28,
+  "Çayır/otlak_PA": 0.77,
+  "Yapılaşmış_PA": 0.8,
+  "Çıplak_PA": 0.75
+ },
+ "tur4r_topluluk": {
+  "genel": 0.899,
+  "Ağaç_UA": 0.45,
+  "Çalılık_UA": 0.23,
+  "Çayır/otlak_UA": 0.87,
+  "Yapılaşmış_UA": 0.96,
+  "Çıplak_UA": 0.27,
+  "Ağaç_PA": 0.64,
+  "Çalılık_PA": 0.28,
+  "Çayır/otlak_PA": 0.8,
+  "Yapılaşmış_PA": 0.82,
+  "Çıplak_PA": 1.0
+ },
+ "worldcover": {
+  "genel": 0.841,
+  "Ağaç_UA": 0.48,
+  "Çalılık_UA": 0.21,
+  "Çayır/otlak_UA": 0.72,
+  "Yapılaşmış_UA": 0.95,
+  "Çıplak_UA": 0.0,
+  "Ağaç_PA": 0.83,
+  "Çalılık_PA": 0.18,
+  "Çayır/otlak_PA": 0.71,
+  "Yapılaşmış_PA": 0.69,
+  "Çıplak_PA": 0.0
+ },
+ "fark_radarli_eksi_radarsiz": [
+  -0.005,
+  -0.019,
+  0.01
+ ],
+ "tohum_oynamasi_genel": {
+  "tur4": 0.008,
+  "tur4r": 0.018
+ },
+ "noktalarda_farkli_sinif": 30
+}

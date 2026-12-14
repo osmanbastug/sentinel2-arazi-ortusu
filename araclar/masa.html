@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Arazi örtüsü 2026 · inceleme masası</title>
+<style>
+  :root { --bg:#1e1f24; --panel:#2a2c33; --fg:#e8e8e8; --soluk:#9a9ca5; --vurgu:#ffd400; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.4 "Segoe UI", system-ui, sans-serif; }
+  header { display:flex; align-items:center; gap:18px; padding:10px 18px; background:#16171b; border-bottom:1px solid #333; }
+  header h1 { font-size:17px; margin:0; font-weight:600; white-space:nowrap; }
+  header a { color:#9cc7ff; white-space:nowrap; }
+  #ilerleme { flex:1; height:8px; background:#333; border-radius:4px; overflow:hidden; }
+  #ilerleme div { height:100%; background:var(--vurgu); width:0; transition:width .2s; }
+  #sayac, #hiz { color:var(--soluk); white-space:nowrap; }
+  main { display:grid; grid-template-columns:1220px 1fr; gap:18px; padding:14px 18px; }
+  @media (max-width:1600px) { main { grid-template-columns:1220px; } }
+  .etiket { display:grid; grid-template-columns:repeat(6, 204px); font-size:13px; color:var(--soluk); margin:0 0 3px; }
+  .kart { position:relative; width:1220px; height:406px; }
+  .kart img { display:block; width:1220px; height:406px; image-rendering:pixelated; border-radius:4px; }
+  #grafik { position:absolute; left:816px; top:206px; width:404px; height:200px; }
+  .yan { display:flex; flex-direction:column; gap:10px; }
+  .kutu { background:var(--panel); border-radius:8px; padding:12px 14px; }
+  .kutu h2 { margin:0 0 8px; font-size:14px; color:var(--soluk); font-weight:500; }
+  .kaynak { display:grid; grid-template-columns:150px 1fr; gap:4px 10px; font-size:15px; align-items:center; }
+  .kaynak .ad { color:var(--soluk); }
+  .rozet { padding:1px 8px; border-radius:4px; color:#111; font-weight:600; display:inline-block; }
+  #uyari { margin-top:8px; padding:6px 10px; border-radius:6px; background:#5a3d10; color:#ffd77a; display:none; }
+  .tuslar { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+  button { background:#3a3d46; color:var(--fg); border:1px solid #4a4d57; border-radius:6px; padding:7px 9px;
+           font:inherit; font-size:14px; text-align:left; cursor:pointer; display:flex; gap:7px; align-items:center; }
+  button:hover { background:#474a55; }
+  button.secili { outline:2px solid var(--vurgu); background:#4d4a2a; }
+  button.oneri { border-color:#8a7a2a; }
+  kbd { background:#111; border:1px solid #555; border-radius:4px; padding:0 6px; font-size:12px; min-width:20px; text-align:center; }
+  .renk { width:12px; height:12px; border-radius:3px; display:inline-block; flex:none; }
+  .genis2 { grid-column:span 2; }
+  .ipucu { color:var(--soluk); font-size:13px; }
+  #durum { color:var(--soluk); font-size:13px; min-height:18px; }
+  #bitti { display:none; padding:20px; text-align:center; font-size:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ust_baslik">Arazi örtüsü 2026 · inceleme masası</h1>
+  <a href="rehber.html" target="_blank">Sınıf rehberi (R)</a>
+  <div id="ilerleme"><div></div></div>
+  <span id="sayac"></span><span id="hiz"></span>
+</header>
+<main>
+  <div>
+    <div class="etiket" id="ust_etiket"></div>
+    <div class="kart">
+      <img id="resim" alt="Lekenin 6 dönem görüntüsü, yanlış renk, WorldCover ve model haritası">
+      <svg id="grafik" viewBox="0 0 404 200"></svg>
+    </div>
+    <div class="etiket" style="margin-top:3px"><span>Nis–May · yanlış renk</span><span>Ağu–Eyl · yanlış renk</span>
+      <span>WorldCover 2021</span><span>Model 2026</span><span>Yıllık yeşillik eğrisi</span></div>
+    <div id="genis_kutu" style="display:none;margin-top:10px">
+      <div class="etiket" style="grid-template-columns:repeat(4, 304px)"><span id="genis_baslik">Uzaktan · Şub–Mar gerçek renk</span>
+        <span>Uzaktan · Haz–Tem gerçek renk</span><span>Uzaktan · Haz–Tem kent rengi (yapı mor-gri, bitki yeşil)</span><span>Uzaktan · Model 2026</span></div>
+      <img id="genis" style="display:block;width:1212px;height:300px;border-radius:4px" alt="Lekenin çevresi, 4 görünüm">
+      <div class="ipucu" style="margin-top:3px">Sarı çizgi aynı leke, beyaz çerçeve yukarıdaki yakın görüntünün sınırı.</div>
+    </div>
+    <div id="bitti">Bütün kartlar bitti. Teşekkürler! Claude'a "bitti" demen yeterli.</div>
+  </div>
+  <div class="yan">
+    <div class="kutu">
+      <h2 id="baslik"></h2>
+      <div class="kaynak">
+        <span class="ad">Eğriye en yakın sınıflar</span><span id="oneri"></span>
+        <span class="ad">Model (2026)</span><span id="model"></span>
+        <span class="ad">WorldCover (2021)</span><span id="wc"></span>
+        <span class="ad" id="onceki_ad" style="display:none">İlk masadaki kararın</span><span id="onceki"></span>
+      </div>
+      <div id="uyari">Eğri ilk iki sınıfa neredeyse eşit uzaklıkta: kararı görüntü versin (parsel şekli, doku, yaz rengi).</div>
+      <div class="ipucu" style="margin-top:6px">Üç kaynak da birer görüş: model, WorldCover ve eğri eşleştirmesi yanılabilir. Karar senin.</div>
+    </div>
+    <div class="kutu">
+      <h2>Sarı çizgili alan 2026'da ne?</h2>
+      <div class="tuslar" id="tuslar"></div>
+    </div>
+    <div class="kutu">
+      <h2>Not (isteğe bağlı) · <kbd>N</kbd> ile yaz</h2>
+      <textarea id="not" rows="3" style="width:100%;background:#1b1c21;color:var(--fg);border:1px solid #4a4d57;border-radius:6px;padding:6px;font:inherit;font-size:14px;resize:vertical"
+        placeholder="Ne gördüğünü yaz: ör. 'yazın kahverengi ama benekli, yamaçta, çalı olabilir'. Sonra Enter: karar Claude'a kalır, sen onaylarsın. Bir sınıf tuşuna basarsan not o kararla birlikte kaydedilir."></textarea>
+      <div class="ipucu">Yazarken tuşlar çalışmaz. <kbd>Enter</kbd> notu kaydedip geçer · <kbd>Esc</kbd> yazmayı bırakır (sonra sınıf tuşuna basabilirsin).</div>
+    </div>
+    <div class="kutu ipucu">
+      Önce eğriye bak, sonra görüntüyle kontrol et. Yapılaşmış mı diye bakarken alttaki uzak görünüm: leke bir köyün, sitenin, sanayinin parçası mı? Emin değilsen <kbd>␣</kbd>: o alan eğitime girmez, zararı yok.<br>
+      <kbd>←</kbd><kbd>→</kbd> gezin · <kbd>Z</kbd> geri al · <kbd>R</kbd> rehber · <kbd>H</kbd> OpenStreetMap · kararlar her tuşta kaydedilir.
+      <div id="durum"></div>
+    </div>
+  </div>
+</main>
+<script>
+let V, kararlar = {}, i = 0, gecmis = [];
+const HARF = ["a","c","o","t","y","p","s","l"];
+const AY = ["Ara","Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas"];
+
+async function basla() {
+  V = await (await fetch("kartlar.json")).json();
+  kararlar = await (await fetch("/kayit")).json();
+  if (V.gozden_gecirme) document.getElementById("ust_baslik").textContent = "Arazi örtüsü 2026 · gözden geçirme (yapılaşmış / çıplak)";
+  document.getElementById("ust_etiket").innerHTML = V.donemler.map(d => `<span>${d} · gerçek renk</span>`).join("");
+  const ilk = V.kartlar.findIndex(k => !kararlar[k.id]);
+  i = ilk < 0 ? V.kartlar.length - 1 : ilk;
+  goster();
+}
+// Sadece açık lisanslı kaynak: OpenStreetMap (ODbL). Google/Esri görüntüsü karar için kullanılmaz.
+const osm = k => `https://www.openstreetmap.org/?mlat=${k.enlem}&mlon=${k.boylam}#map=17/${k.enlem}/${k.boylam}`;
+const rozet = s => `<span class="rozet" style="background:${V.renk[s]}">${V.sinif[s]}</span>`;
+
+function tuslar(k) {
+  const o1 = k.oneri[0].sinif, o2 = k.oneri[1].sinif;
+  let h = `<button class="genis2 oneri" data-s="${o1}"><kbd>1</kbd><span class="renk" style="background:${V.renk[o1]}"></span>${k.oneri[0].ad} <small>(eğri 1.)</small></button>
+           <button class="genis2 oneri" data-s="${o2}"><kbd>2</kbd><span class="renk" style="background:${V.renk[o2]}"></span>${k.oneri[1].ad} <small>(eğri 2.)</small></button>`;
+  V.sinif.forEach((ad, s) => h += `<button data-s="${s}"><kbd>${HARF[s].toUpperCase()}</kbd><span class="renk" style="background:${V.renk[s]}"></span>${ad}</button>`);
+  h += `<button class="genis2" data-k="emin_degil"><kbd>␣</kbd> Emin değilim</button>
+        <button class="genis2" data-k="hicbiri"><kbd>X</kbd> Hiçbir sınıf uymuyor</button>`;
+  const t = document.getElementById("tuslar"); t.innerHTML = h;
+  t.querySelectorAll("button").forEach(b => b.onclick = () => b.dataset.k ? karar(b.dataset.k, null) : karar("sinif", +b.dataset.s));
+}
+
+function goster() {
+  const n = V.kartlar.length, k = V.kartlar[i], yapilan = Object.keys(kararlar).length;
+  document.querySelector("#ilerleme div").style.width = (100 * yapilan / n) + "%";
+  document.getElementById("sayac").textContent = `${yapilan} / ${n} karar · kart ${i + 1}`;
+  hizYaz();
+  document.getElementById("resim").src = `kart/${k.id}.png`;
+  document.getElementById("genis_kutu").style.display = k.genis_m ? "block" : "none";
+  if (k.genis_m) {
+    document.getElementById("genis").src = `kart/${k.id}_genis.png`;
+    document.getElementById("genis_baslik").textContent = `Uzaktan (${(k.genis_m / 1000).toFixed(1)} km) · Şub–Mar gerçek renk`;
+  }
+  document.getElementById("baslik").innerHTML = `Kart ${k.id} · ${k.ha} ha · görüntü kenarı ${k.olcek_m} m` +
+    (k.enlem ? ` · <a href="${osm(k)}" target="_blank" style="color:#9cc7ff">OpenStreetMap'te aç (H)</a>` : "");
+  const [a, b] = k.oneri;
+  document.getElementById("oneri").innerHTML = `1. ${rozet(a.sinif)} <small>${a.ad}: ${a.uyum}</small><br>2. ${rozet(b.sinif)} <small>${b.ad}: ${b.uyum}</small>`;
+  document.getElementById("model").innerHTML = `${rozet(k.model)} <small>güven %${Math.round(100 * k.guven)}</small>`;
+  document.getElementById("wc").innerHTML = rozet(k.wc);
+  const var_ = k.onceki !== undefined && k.onceki !== null;
+  document.getElementById("onceki_ad").style.display = var_ ? "" : "none";
+  document.getElementById("onceki").innerHTML = var_ ? `${rozet(k.onceki)} <small>yakın görüntüyle verilmişti; doğruysa aynısına bas</small>` : "";
+  document.getElementById("uyari").style.display = k.yakin ? "block" : "none";
+  tuslar(k);
+  const kr = kararlar[k.id];
+  document.getElementById("not").value = (kr && kr.not) || "";
+  document.querySelectorAll("#tuslar button").forEach(b => {
+    const ayni = kr && ((b.dataset.k && b.dataset.k === kr.karar) || (!b.dataset.k && kr.karar === "sinif" && +b.dataset.s === kr.sinif && !b.classList.contains("oneri")));
+    b.classList.toggle("secili", !!ayni);
+  });
+  grafik(k);
+}
+
+function grafik(k) {
+  const W = 404, H = 200, x = j => 34 + j * (W - 44) / 23, y = v => (H - 22) - (Math.max(-0.3, Math.min(0.95, v)) + 0.3) / 1.25 * (H - 34);
+  let g = `<rect width="${W}" height="${H}" fill="#1b1c21"/>`;
+  [-0.2, 0, 0.2, 0.4, 0.6, 0.8].forEach(t => g += `<line x1="30" x2="${W - 6}" y1="${y(t)}" y2="${y(t)}" stroke="#333"/><text x="26" y="${y(t) + 4}" fill="#777" font-size="10" text-anchor="end">${t}</text>`);
+  AY.forEach((a, m) => g += `<text x="${x(m * 2)}" y="${H - 6}" fill="#888" font-size="10" text-anchor="middle">${a}</text>`);
+  const cizgi = (d, r, kal, kesik) => `<polyline points="${d.map((v, j) => x(j) + "," + y(v)).join(" ")}" fill="none" stroke="${r}" stroke-width="${kal}" ${kesik ? 'stroke-dasharray="6 4"' : ""}/>`;
+  k.oneri.forEach(o => g += cizgi(V.ref_medyan[o.ref], V.ref_renk[o.ref], 2.2, true));
+  g += cizgi(k.egri, "#ffd400", 3.5, false);
+  g += `<text x="${W - 8}" y="14" fill="#ffd400" font-size="11" text-anchor="end">— bu alan</text>` +
+       k.oneri.map((o, j) => `<text x="${W - 8}" y="${28 + 13 * j}" fill="${V.ref_renk[o.ref]}" font-size="11" text-anchor="end">- - ${j + 1}. ${o.ad}</text>`).join("");
+  document.getElementById("grafik").innerHTML = g;
+}
+
+function hizYaz() {
+  const z = Object.values(kararlar).map(k => k.zaman).sort((a, b) => a - b).slice(-30);
+  const el = document.getElementById("hiz");
+  if (z.length < 5) { el.textContent = ""; return; }
+  const ort = (z[z.length - 1] - z[0]) / (z.length - 1), kalan = V.kartlar.length - Object.keys(kararlar).length;
+  el.textContent = ort < 120 ? `· kart başı ${Math.round(ort)} sn · kalan ~${Math.ceil(kalan * ort / 60)} dk` : "";
+}
+
+async function gonder(id, karar, sinif, not) {
+  try {
+    const r = await fetch("/karar", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ id, karar, sinif, not }) });
+    document.getElementById("durum").textContent = r.ok ? "kaydedildi ✓" : "KAYIT HATASI";
+  } catch (e) { document.getElementById("durum").textContent = "SUNUCUYA ULAŞILAMADI — kayıt yapılmadı"; }
+}
+
+function karar(tur, sinif) {
+  const k = V.kartlar[i];
+  const not = document.getElementById("not").value.trim();
+  kararlar[k.id] = { karar:tur, sinif, zaman:Math.round(Date.now() / 1000), ...(not ? { not } : {}) };
+  gecmis.push(i); gonder(k.id, tur, sinif, not);
+  const s1 = V.kartlar.findIndex((c, j) => j > i && !kararlar[c.id]), s2 = V.kartlar.findIndex(c => !kararlar[c.id]);
+  if (s1 >= 0) i = s1; else if (s2 >= 0) i = s2; else document.getElementById("bitti").style.display = "block";
+  goster();
+}
+
+function geriAl() {
+  if (!gecmis.length) return;
+  i = gecmis.pop(); const k = V.kartlar[i];
+  delete kararlar[k.id]; gonder(k.id, "", null);
+  document.getElementById("bitti").style.display = "none"; goster();
+}
+
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  const alan = document.getElementById("not");
+  if (document.activeElement === alan) {
+    if (e.key === "Escape") alan.blur();
+    else if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      if (alan.value.trim()) { alan.blur(); karar("not", null); }
+    }
+    return;
+  }
+  const t = e.key.toLowerCase(), k = V.kartlar[i];
+  if (t === "n") { e.preventDefault(); alan.focus(); return; }
+  if (t === "1") karar("sinif", k.oneri[0].sinif);
+  else if (t === "2") karar("sinif", k.oneri[1].sinif);
+  else if (t === " ") { e.preventDefault(); karar("emin_degil", null); }
+  else if (t === "x") karar("hicbiri", null);
+  else if (t === "z") geriAl();
+  else if (t === "r") window.open("rehber.html", "_blank");
+  else if (t === "h" && k.enlem) window.open(osm(k), "_blank");
+  else if (t === "arrowright") { i = Math.min(i + 1, V.kartlar.length - 1); goster(); }
+  else if (t === "arrowleft") { i = Math.max(i - 1, 0); goster(); }
+  else if (HARF.includes(t)) karar("sinif", HARF.indexOf(t));
+});
+basla();
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haritanın hakemi ol · Seyrek–Menemen arazi örtüsü 2026</title>
+<meta name="description" content="Uydu görüntüsüne bakıp rastgele noktaların ne ile örtülü olduğuna karar ver, sonra haritanın ne kadar doğru olduğunu kendi cevaplarınla gör.">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="uyari" hidden></div>
+
+<!-- GİRİŞ -->
+<div id="giris" class="yazi" hidden>
+  <h1>Haritanın hakemi ol</h1>
+  <p>Seyrek–Menemen çevresinin 2026 arazi örtüsü haritasını Sentinel-2 uydu görüntülerinden bir yapay zekâ modeli çizdi.
+    Doğruluğunu şimdiye kadar tek kişi ölçtü. Burada aynı ölçümü sen yapabilirsin.</p>
+  <p>Sana rastgele seçilmiş noktalar göstereceğiz. Her birinde 10 m × 10 m'lik bir karenin ne ile örtülü olduğuna karar vereceksin.
+    Haritanın cevabını tur bitene kadar görmezsin. Sonunda haritayı senin cevaplarınla puanlarız.</p>
+  <div id="devam_kutu" class="kutu" hidden style="margin:20px 0">
+    <p id="devam_yazi" style="margin:0 0 10px"></p>
+    <div class="satir"><button class="ana" id="devam">Kaldığım yerden devam et</button><button id="sonuclara" hidden>Sonuçlarıma bak</button><button id="sifirla">Baştan başla</button></div>
+  </div>
+  <div id="secim">
+    <p><label for="deneyim">Uydu görüntüsü yorumlama deneyimin:</label>
+      <select id="deneyim"><option value="belirtmedi">Belirtmek istemiyorum</option><option value="yok">Yok, ilk kez bakıyorum</option>
+        <option value="biraz">Biraz var</option><option value="meslek">Eğitimini aldım ya da işim bu</option></select></p>
+    <div class="secenek">
+      <div class="kutu"><h3>Kısa tur</h3><p class="soluk">48 nokta, yaklaşık 20–30 dakika.</p><button class="ana" id="kisa">Kısa tura başla</button></div>
+      <div class="kutu"><h3>Tamamı</h3><p class="soluk">480 nokta, birkaç saat. İstediğin zaman ara verirsin.</p><button id="tam">Hepsine başla</button></div>
+    </div>
+  </div>
+  <p>İlk kez bakıyorsan önce <a href="rehber.html" target="_blank">sınıf rehberine</a> beş dakika ayır. Her sınıfın bu alandan örnekleri var.</p>
+  <h2>Bilmen gerekenler</h2>
+  <ul>
+    <li>Kararların yalnızca bu tarayıcıda saklanır, hiçbir yere kendiliğinden gitmez. Sonunda istersen dosya olarak indirirsin.</li>
+    <li>Lütfen Google ya da benzeri uydu görüntülerine bakma. Hem lisansları etiket üretmeye izin vermiyor hem de herkesin aynı görüntüye bakması gerekiyor. OpenStreetMap serbest, her noktada bağlantısı var.</li>
+    <li>Bu saha doğrulaması değil. Ölçülen şey, haritanın insan yorumuyla ne kadar uyuştuğu.</li>
+  </ul>
+  <p class="soluk kucuk">Değiştirilmiş Copernicus Sentinel verisi (2025–2026) içerir. Karşılaştırma haritası: ESA WorldCover 2021 v200, © ESA WorldCover project, CC BY 4.0.</p>
+</div>
+
+<!-- MASA -->
+<div id="masa" hidden>
+  <header class="ust">
+    <a href="#" id="eve">Çıkış</a><div id="cubuk" aria-hidden="true"><div></div></div><span id="sayac" class="soluk"></span>
+    <a href="rehber.html" target="_blank">Rehber</a>
+  </header>
+  <main>
+    <div>
+      <div class="kareler" id="kareler"></div>
+      <div class="uzak" id="uzak"></div>
+      <p class="soluk kucuk" style="margin:6px 0 0">Yanlış renkte kırmızı canlı bitkidir. Kent renginde yapı mor-gri, bitki yeşildir. Uzak karelerde artı noktayı, beyaz çerçeve yakın karelerin sınırını gösterir.</p>
+    </div>
+    <div class="yan">
+      <div class="kutu">
+        <h2>Küçük sarı kare 2026'da ne ile örtülü?</h2>
+        <div class="soluk kucuk">Karışıksa karenin çoğunu kaplayanı seç. Çevreye değil, karenin kendisine bak.</div>
+        <div class="kucuk" style="margin-top:6px"><a id="osm" target="_blank" rel="noopener noreferrer">OpenStreetMap'te aç</a></div>
+      </div>
+      <div class="kutu" id="cevap_kutu" hidden><dl class="cevap" id="cevap"></dl><button id="sonuca_don" style="margin-top:12px">Sonuçlara dön</button></div>
+      <div class="kutu" id="karar_kutu"><div class="mobil kucuk">Küçük sarı kare ne ile örtülü?</div><div class="tuslar" id="tuslar"></div></div>
+      <div class="kutu" id="not_kutu">
+        <label for="not" class="soluk kucuk">Not (isteğe bağlı, kararından önce yaz)</label>
+        <textarea id="not" rows="2" maxlength="300"></textarea>
+        <div class="satir" style="margin-top:8px"><button id="geri">Öncekine dön</button><button id="ileri">Sonraki</button></div>
+        <p class="soluk kucuk masaustu" style="margin:10px 0 0">Klavye: sınıfın harfi karar verir, <kbd>boşluk</kbd> emin değilim, <kbd>←</kbd> <kbd>→</kbd> gezinir, <kbd>N</kbd> not yazar.</p>
+      </div>
+      <div class="kutu" id="bitti_kutu" hidden><p style="margin:0 0 10px"><b id="bitti_yazi"></b> Cevapları açınca bu noktalardaki kararların kilitlenir.</p><button class="ana" id="ac">Cevapları aç</button></div>
+    </div>
+  </main>
+</div>
+
+<!-- SONUÇ -->
+<div id="sonuc" class="yazi" hidden></div>
+
+<script src="veri.js"></script>
+<script>
+"use strict";
+const V = window.VERI, $ = id => document.getElementById(id);
+/* Depo açılınca "kullanici/depo" yazılır; boşken sonuç sayfası yalnızca dosya indirmeyi gösterir. */
+const DEPO = "osmanbastug/sentinel2-arazi-ortusu";
+const HARF = ["a", "c", "o", "t", "y", "p", "s", "l"], AY = ["Ara","Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas"];
+const ANAHTAR = "hakem:" + V.masa, KART = Object.fromEntries(V.kartlar.map(k => [k.id, k]));
+const yuzde = v => "%" + (100 * v).toFixed(1).replace(".", ",");
+const bosDurum = () => ({ kod: Math.random().toString(36).slice(2, 8), deneyim: "belirtmedi", turlar: [], acilan: [], kararlar: {} });
+let D = bosDurum(), sira = [], i = 0, inceleme = false, baslangic = 0;
+
+/* --- saklama --- */
+function oku() { try { const d = JSON.parse(localStorage.getItem(ANAHTAR)); if (d && d.kararlar && Array.isArray(d.turlar)) D = d; } catch (e) { uyar(); } }
+function yaz() { try { localStorage.setItem(ANAHTAR, JSON.stringify(D)); } catch (e) { uyar(); } }
+function uyar() { $("uyari").hidden = false; $("uyari").textContent = "Tarayıcın kararları saklamama izin vermiyor. Sayfayı kapatırsan kararların kaybolur."; }
+
+/* --- turlar --- */
+/* Sıra tura göre sabit ama karışık: kimlik üzerinden basit bir karma. */
+const karma = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; return Math.imul(h, 1540483477) >>> 0; };
+const turKart = t => V.kartlar.filter(k => k.t === t).map(k => k.id).sort((a, b) => karma(a) - karma(b));
+const turBitti = t => turKart(t).every(id => D.kararlar[id]);
+const bosTurlar = () => [...Array(V.tur_sayisi).keys()].filter(t => !D.turlar.includes(t));
+function turEkle(hepsi) {
+  const bos = bosTurlar(), bas = Math.floor(Math.random() * bos.length);
+  D.turlar.push(...(hepsi ? bos.slice(bas).concat(bos.slice(0, bas)) : [bos[bas]]));
+  yaz();
+}
+const acikTurlar = () => D.turlar.filter(t => !D.acilan.includes(t));
+
+function ekran(ad) { ["giris", "masa", "sonuc"].forEach(e => $(e).hidden = e !== ad); scrollTo(0, 0); }
+
+function giris() {
+  inceleme = false; ekran("giris");
+  const n = Object.keys(D.kararlar).length, acik = acikTurlar();
+  $("devam_kutu").hidden = !D.turlar.length; $("secim").hidden = !!D.turlar.length;
+  $("devam").hidden = !acik.length; $("sonuclara").hidden = !D.acilan.length;
+  $("devam_yazi").textContent = `Bu tarayıcıda ${D.turlar.length * 48} noktanın ${n} tanesine karar verdin.`;
+}
+
+function masayaGec() {
+  inceleme = false; sira = acikTurlar().flatMap(turKart);
+  const ilk = sira.findIndex(id => !D.kararlar[id]); i = ilk < 0 ? sira.length - 1 : ilk;
+  ekran("masa"); goster();
+}
+
+/* --- çizim --- */
+function arti(c, x, y, bosluk, kol, kat = 1) {
+  for (const [renk, kal] of [["#000", 3], ["#ffd400", 1.4]]) {
+    c.strokeStyle = renk; c.lineWidth = kal * kat; c.beginPath();
+    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { c.moveTo(x + a * bosluk, y + b * bosluk); c.lineTo(x + a * (bosluk + kol), y + b * (bosluk + kol)); }
+    c.stroke();
+  }
+}
+function kareKur() {
+  const yakin = V.donemler.map(d => d + " · gerçek renk").concat("Nis–May · yanlış renk", "Ağu–Eyl · yanlış renk", "Haz–Tem · kent rengi");
+  const fig = (ad, px) => `<figure><figcaption>${ad}</figcaption><canvas width="${px}" height="${px}" role="img" aria-label="${ad}"></canvas></figure>`;
+  $("kareler").innerHTML = yakin.map(a => fig(a, 300)).join("") + `<figure class="egri"><figcaption>Sarı karenin yıl boyu yeşilliği (NDVI)</figcaption><svg id="egri" viewBox="0 0 608 200" role="img" aria-label="Yıllık yeşillik eğrisi"></svg></figure>`;
+  $("uzak").innerHTML = ["3 km · Şub–Mar gerçek renk", "3 km · Haz–Tem gerçek renk", "3 km · Haz–Tem kent rengi"].map(a => fig(a, 600)).join("");
+}
+function resimCiz(k) {
+  const simdi = k.id;
+  const ciz = (src, kutu, kaynak, hedef, ust) => {
+    const tuval = document.querySelectorAll(kutu + " canvas");
+    tuval.forEach(t => t.getContext("2d").clearRect(0, 0, hedef, hedef));
+    const im = new Image();
+    im.onload = () => { if (gosterilen !== simdi) return;
+      tuval.forEach((t, j) => { const c = t.getContext("2d"); c.imageSmoothingEnabled = false;
+        c.drawImage(im, j * kaynak, 0, kaynak, kaynak, 0, 0, hedef, hedef); ust(c, hedef / kaynak); }); };
+    im.onerror = () => { $("uyari").hidden = false; $("uyari").textContent = "Görüntü yüklenemedi. Bağlantını kontrol edip sayfayı yenile; kararların duruyor."; };
+    im.src = src;
+  };
+  ciz(`g/${k.id}.webp`, "#kareler", 50, 300, (c, o) => {
+    const x = (k.y[1] + .5) * o, y = (k.y[0] + .5) * o;
+    c.lineWidth = 3; c.strokeStyle = "#000"; c.strokeRect(x - o / 2 - 2, y - o / 2 - 2, o + 4, o + 4);
+    c.lineWidth = 1.6; c.strokeStyle = "#ffd400"; c.strokeRect(x - o / 2 - 2, y - o / 2 - 2, o + 4, o + 4);
+    arti(c, x, y, 13, 20);
+  });
+  ciz(`g/${k.id}_g.webp`, "#uzak", 300, 600, (c, o) => {
+    c.strokeStyle = "#fff"; c.lineWidth = 3; c.strokeRect(k.k[1] * o, k.k[0] * o, 50 * o, 50 * o);
+    arti(c, (k.u[1] + .5) * o, (k.u[0] + .5) * o, 9, 26, 2.2);
+  });
+}
+function egriCiz(k) {
+  const W = 608, H = 200, x = j => 38 + j * (W - 50) / 23, y = v => (H - 24) - (Math.max(-.3, Math.min(.95, v)) + .3) / 1.25 * (H - 34);
+  let g = `<rect width="${W}" height="${H}" fill="#191b1f"/>`;
+  [-.2, 0, .2, .4, .6, .8].forEach(t => g += `<line x1="34" x2="${W - 6}" y1="${y(t)}" y2="${y(t)}" stroke="#333"/><text x="30" y="${y(t) + 4}" fill="#a9adb8" font-size="12" text-anchor="end">${String(t).replace(".", ",")}</text>`);
+  AY.forEach((a, m) => g += `<text x="${x(m * 2)}" y="${H - 6}" fill="#a9adb8" font-size="12" text-anchor="middle">${a}</text>`);
+  $("egri").innerHTML = g + `<polyline points="${k.n.map((v, j) => x(j) + "," + y(v)).join(" ")}" fill="none" stroke="#ffd400" stroke-width="3.5"/>`;
+}
+let gosterilen = "";
+const cip = s => s === null || s === undefined ? "—" : `<span class="renk" style="background:${V.renk[s]}"></span>${V.sinif[s]}`;
+const kararYazi = kr => !kr ? "—" : kr.k === "sinif" ? cip(kr.s) : kr.k === "emin_degil" ? "Emin değilim" : "Hiçbiri";
+
+function goster() {
+  const id = sira[i], k = KART[id], kr = D.kararlar[id]; gosterilen = id; baslangic = Date.now();
+  const yapilan = sira.filter(a => D.kararlar[a]).length;
+  document.querySelector("#cubuk div").style.width = 100 * yapilan / sira.length + "%";
+  $("sayac").textContent = inceleme ? id : `${yapilan} / ${sira.length}`;
+  resimCiz(k); egriCiz(k);
+  $("osm").href = `https://www.openstreetmap.org/?mlat=${k.e}&mlon=${k.b}#map=18/${k.e}/${k.b}`;
+  $("not").value = (kr && kr.n) || "";
+  document.querySelectorAll("#tuslar button").forEach(b => {
+    const ayni = !!kr && (b.dataset.k ? b.dataset.k === kr.k : kr.k === "sinif" && +b.dataset.s === kr.s);
+    b.classList.toggle("secili", ayni); b.setAttribute("aria-pressed", ayni);
+  });
+  $("cevap_kutu").hidden = !inceleme; $("karar_kutu").hidden = $("not_kutu").hidden = inceleme;
+  $("geri").disabled = i === 0; $("ileri").disabled = i === sira.length - 1;
+  if (inceleme) {
+    const c = window.CEVAP.nokta[id];
+    $("cevap").innerHTML = `<dt>Sen</dt><dd>${kararYazi(kr)}</dd><dt>İlk hakem</dt><dd>${c[2] === null ? "Sınıf vermedi" : cip(c[2])}</dd><dt>Bizim harita</dt><dd>${cip(c[0])}</dd><dt>WorldCover</dt><dd>${cip(c[1])}</dd>`;
+  }
+  const bitenAcik = acikTurlar().filter(turBitti).length, hepsi = yapilan === sira.length;
+  $("bitti_kutu").hidden = inceleme || !bitenAcik;
+  $("bitti_yazi").textContent = hepsi ? "Bütün noktalar bitti." : `${bitenAcik * 48} noktalık bölüm bitti, istersen burada durabilirsin.`;
+}
+
+function karar(tur, s) {
+  if (inceleme) return;
+  const id = sira[i], not = $("not").value.trim(), eski = D.kararlar[id];
+  const sn = (eski ? eski.sn || 0 : 0) + Math.min(600, Math.round((Date.now() - baslangic) / 1000));
+  D.kararlar[id] = { k: tur, ...(tur === "sinif" ? { s } : {}), ...(not ? { n: not } : {}), sn, ...(D.acilan.length ? { g: 1 } : {}) };
+  yaz();
+  let j = sira.findIndex((a, m) => m > i && !D.kararlar[a]); if (j < 0) j = sira.findIndex(a => !D.kararlar[a]);
+  if (j >= 0) i = j;
+  document.activeElement && document.activeElement.blur(); goster();
+  if (j < 0) $("bitti_kutu").scrollIntoView({ block: "center" }); else if (innerWidth <= 1100) scrollTo(0, 0);
+}
+
+/* --- cevaplar ve hesap --- */
+function cevapYukle() {
+  return window.CEVAP ? Promise.resolve() : new Promise((ok, hata) => { const s = document.createElement("script"); s.src = "cevaplar.js"; s.onload = ok; s.onerror = hata; document.head.append(s); });
+}
+/* Tabakalı tahminci: her nokta, haritadaki sınıfının alanıyla tartılır (Olofsson vd. 2014). */
+function agirlikli(gruplar, alan) {
+  let pay = 0, payda = 0;
+  gruplar.forEach((g, s) => { if (g.length) { const w = window.CEVAP.agirlik[s]; pay += w * g.filter(p => p.sen === p.c[alan]).length / g.length; payda += w; } });
+  return payda ? pay / payda : null;
+}
+function hesap(ids) {
+  const gecerli = ids.filter(id => D.kararlar[id] && D.kararlar[id].k === "sinif").map(id => ({ id, sen: D.kararlar[id].s, c: window.CEVAP.nokta[id] }));
+  const gruplar = V.sinif.map((_, s) => gecerli.filter(p => p.c[0] === s));
+  const aralik = alan => {
+    if (ids.length < 480) return null;
+    const r = []; for (let t = 0; t < 1000; t++) r.push(agirlikli(gruplar.map(g => g.map(() => g[Math.floor(Math.random() * g.length)])), alan));
+    r.sort((a, b) => a - b); return [r[25], r[974]];
+  };
+  const ortak = gecerli.filter(p => p.c[2] !== null);
+  return { n: gecerli.length, biz: agirlikli(gruplar, 0), wc: agirlikli(gruplar, 1), bizA: aralik(0), wcA: aralik(1), ortak: ortak.length, uyum: ortak.filter(p => p.sen === p.c[2]).length };
+}
+
+let suzgec = "farkli";
+function sonuc() {
+  inceleme = false; ekran("sonuc");
+  const C = window.CEVAP, ids = D.acilan.flatMap(turKart), h = hesap(ids), kalan = bosTurlar().length, acik = acikTurlar().length;
+  const ar = a => a ? `<div class="soluk kucuk">${yuzde(a[0])} – ${yuzde(a[1])}</div>` : "";
+  const farkli = ids.filter(id => { const kr = D.kararlar[id], c = C.nokta[id]; return kr.k !== "sinif" || kr.s !== c[0] || (c[2] !== null && kr.s !== c[2]); });
+  const liste = suzgec === "farkli" ? farkli : ids;
+  const r = C.resmi;
+  $("sonuc").innerHTML = `
+    <h1>${h.n ? "Senin cevaplarına göre harita " + yuzde(h.biz) + " doğru" : "Hesap yapacak sınıf kararı yok"}</h1>
+    ${h.n ? `<p>${ids.length} noktanın ${h.n} tanesinde tek bir sınıf seçtin, hesap bunlarla yapıldı. Her nokta, haritadaki sınıfının kapladığı alana göre tartıldı.</p>
+    <div class="kaydir"><table>
+      <tr><th>Doğruluk</th><th>Sen</th><th>İlk hakem, 480 nokta</th></tr>
+      <tr><td>Bizim harita</td><td class="buyuk">${yuzde(h.biz)}${ar(h.bizA)}</td><td>${yuzde(r.tur4[0])}<div class="soluk kucuk">${yuzde(r.tur4[1])} – ${yuzde(r.tur4[2])}</div></td></tr>
+      <tr><td>ESA WorldCover 2021</td><td class="buyuk">${yuzde(h.wc)}${ar(h.wcA)}</td><td>${yuzde(r.worldcover[0])}<div class="soluk kucuk">${yuzde(r.worldcover[1])} – ${yuzde(r.worldcover[2])}</div></td></tr>
+    </table></div>
+    <p class="soluk kucuk">Küçük rakamlar %95 güven aralığı.${ids.length < 480 ? ` Az noktayla sonuç çok oynar: ilk hakemin 48'er noktalık turlarında bizim haritanın doğruluğu ${yuzde(C.tur_araligi[0])} ile ${yuzde(C.tur_araligi[1])} arasında çıktı. Kendi rakamını kesin sayma.` : ""} WorldCover 2021 yılını gösterir; aradaki farkın bir kısmı gerçek değişim olabilir.</p>
+    ${h.ortak ? `<h2>İlk hakemle uyumun</h2><p>İkinizin de sınıf seçtiği ${h.ortak} noktanın <b>${h.uyum}</b> tanesinde aynı cevabı verdiniz (${yuzde(h.uyum / h.ortak)}). Ayrıldığınız yerlerde kimin haklı olduğunu bu görüntüler tek başına söylemez.</p>` : ""}` : `<p>Bu turdaki bütün noktalara “Emin değilim” ya da “Hiçbiri” demişsin.</p>`}
+    <h2>Sonucunu paylaş</h2>
+    <p>İstersen kararlarını gönder. Birden çok kişinin nerede anlaştığını görmemizi sağlar; haritanın resmî doğruluk rakamını değiştirmez, “ikinci görüş” olarak ayrı raporlanır.</p>
+    <p class="soluk kucuk">Dosyada kararların, notların, nokta başına harcadığın süre, seçtiğin deneyim düzeyi ve rastgele üretilmiş bir kod (${D.kod}) var. Adın ya da konumun yok. Notlarına kişisel bilgi yazdıysan göndermeden önce dosyadan sil.</p>
+    <div class="satir"><button class="ana" id="indir">Kararlarımı indir</button>${DEPO ? `<a href="https://github.com/${DEPO}/issues/new?title=${encodeURIComponent("Hakem sonucu " + D.kod)}&body=${encodeURIComponent("İndirdiğim dosyayı ekliyorum.")}" target="_blank" rel="noopener">GitHub'da gönder</a><span class="soluk kucuk">İndirdiğin dosyayı açılan sayfaya sürükle. Gönderdiğin herkese açık olur.</span>` : ""}</div>
+    <h2>Nokta nokta</h2>
+    <div class="satir"><button id="suz">${suzgec === "farkli" ? `Hepsini göster (${ids.length})` : `Yalnızca farklı olanlar (${farkli.length})`}</button></div>
+    <div class="kaydir"><table><tr><th>Sen</th><th>İlk hakem</th><th>Bizim harita</th><th>WorldCover</th><th></th></tr>
+      ${liste.map(id => { const c = C.nokta[id]; return `<tr><td>${kararYazi(D.kararlar[id])}</td><td>${cip(c[2])}</td><td>${cip(c[0])}</td><td>${cip(c[1])}</td><td><button data-id="${id}">Bak</button></td></tr>`; }).join("") || `<tr><td colspan="5">Farklı nokta yok.</td></tr>`}</table></div>
+    <h2>Devam</h2>
+    <div class="satir">${acik ? `<button class="ana" id="surdur">Kalan noktalara devam et</button>` : kalan ? `<button id="bir_tur">48 nokta daha yap</button>` : "Bütün noktaları bitirdin."}<button id="girise">Giriş sayfası</button></div>`;
+  $("indir").onclick = indir;
+  $("suz").onclick = () => { const y = scrollY; suzgec = suzgec === "farkli" ? "hepsi" : "farkli"; sonuc(); scrollTo(0, y); };
+  $("girise").onclick = giris;
+  if ($("surdur")) $("surdur").onclick = masayaGec;
+  if ($("bir_tur")) $("bir_tur").onclick = () => { turEkle(false); masayaGec(); };
+  $("sonuc").querySelectorAll("button[data-id]").forEach(b => b.onclick = () => { inceleme = true; donus = scrollY; sira = liste; i = liste.indexOf(b.dataset.id); ekran("masa"); goster(); });
+}
+let donus = 0;
+function sonucuAc() {
+  cevapYukle().then(() => { D.acilan.push(...acikTurlar().filter(turBitti)); yaz(); sonuc(); })
+    .catch(() => { $("uyari").hidden = false; $("uyari").textContent = "Cevaplar yüklenemedi. Bağlantını kontrol edip yeniden dene; kararların duruyor."; });
+}
+function indir() {
+  const ids = D.acilan.flatMap(turKart);
+  const v = { masa: V.masa, surum: 1, kod: D.kod, deneyim: D.deneyim, turlar: D.acilan, sinif: V.sinif, kararlar: Object.fromEntries(ids.map(id => [id, D.kararlar[id]])) };
+  const a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify(v, null, 1)], { type: "text/plain" }));
+  a.href = u; a.download = `hakem_${D.kod}_${ids.length}nokta.txt`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+}
+
+/* --- olaylar --- */
+$("tuslar").innerHTML = V.sinif.map((ad, s) => `<button data-s="${s}"><kbd class="masaustu">${HARF[s].toUpperCase()}</kbd><span class="renk" style="background:${V.renk[s]}"></span>${ad}</button>`).join("")
+  + `<button data-k="emin_degil" class="genis2">Emin değilim</button><button data-k="hicbiri" class="genis2"><kbd class="masaustu">X</kbd>Hiçbiri</button>`;
+$("tuslar").querySelectorAll("button").forEach(b => b.onclick = () => b.dataset.k ? karar(b.dataset.k) : karar("sinif", +b.dataset.s));
+$("kisa").onclick = () => { D.deneyim = $("deneyim").value; turEkle(false); masayaGec(); };
+$("tam").onclick = () => { D.deneyim = $("deneyim").value; turEkle(true); masayaGec(); };
+$("devam").onclick = masayaGec; $("ac").onclick = sonucuAc;
+$("sonuclara").onclick = () => cevapYukle().then(sonuc);
+$("sifirla").onclick = () => { if (confirm("Bu tarayıcıdaki bütün kararların silinecek. Emin misin?")) { D = bosDurum(); yaz(); giris(); } };
+$("eve").onclick = e => { e.preventDefault(); giris(); };
+$("sonuca_don").onclick = () => { const y = donus; sonuc(); scrollTo(0, y); };
+const gez = d => { const j = i + d; if (j >= 0 && j < sira.length) { i = j; goster(); } };
+$("geri").onclick = () => gez(-1); $("ileri").onclick = () => gez(1);
+document.addEventListener("keydown", e => {
+  if ($("masa").hidden || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+  if (document.activeElement === $("not")) { if (e.key === "Escape") $("not").blur(); return; }
+  const t = e.key.toLocaleLowerCase("en");
+  if (t === "arrowright") return gez(1); if (t === "arrowleft") return gez(-1);
+  if (inceleme) { if (t === "escape") $("sonuca_don").click(); return; }
+  if (t === " " ) { if (["BUTTON", "A"].includes(document.activeElement.tagName)) return; e.preventDefault(); karar("emin_degil"); }
+  else if (t === "x") karar("hicbiri");
+  else if (t === "n") { e.preventDefault(); $("not").focus(); }
+  else if (HARF.includes(t)) karar("sinif", HARF.indexOf(t));
+});
+kareKur(); oku(); giris();
+</script>
+</body>
+</html>

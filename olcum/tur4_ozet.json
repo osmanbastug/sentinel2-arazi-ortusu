@@ -1,0 +1,60 @@
+{
+ "tohumlar_arasi_farkli_piksel_%": [
+  8.24,
+  6.12,
+  8.52
+ ],
+ "uc_tohum_ayni_diyen_piksel_%": 88.9,
+ "tur3_ye_gore_degisen_%": 4.13,
+ "worldcover_ile_ayni_%": 87.3,
+ "sinif_alani_ha": {
+  "Ağaç": {
+   "WorldCover": 2086,
+   "tur3": 1883,
+   "tur4": 1853,
+   "tur4_oybirligi_%": 73.5
+  },
+  "Çalılık": {
+   "WorldCover": 549,
+   "tur3": 680,
+   "tur4": 663,
+   "tur4_oybirligi_%": 72.9
+  },
+  "Çayır/otlak": {
+   "WorldCover": 7589,
+   "tur3": 7132,
+   "tur4": 7171,
+   "tur4_oybirligi_%": 79.4
+  },
+  "Tarım": {
+   "WorldCover": 21208,
+   "tur3": 21226,
+   "tur4": 21396,
+   "tur4_oybirligi_%": 94.9
+  },
+  "Yapılaşmış": {
+   "WorldCover": 3539,
+   "tur3": 3944,
+   "tur4": 4010,
+   "tur4_oybirligi_%": 78.3
+  },
+  "Çıplak": {
+   "WorldCover": 657,
+   "tur3": 709,
+   "tur4": 495,
+   "tur4_oybirligi_%": 62.6
+  },
+  "Su": {
+   "WorldCover": 4126,
+   "tur3": 3842,
+   "tur4": 3881,
+   "tur4_oybirligi_%": 99.3
+  },
+  "Sulak alan": {
+   "WorldCover": 243,
+   "tur3": 581,
+   "tur4": 528,
+   "tur4_oybirligi_%": 76.4
+  }
+ }
+}

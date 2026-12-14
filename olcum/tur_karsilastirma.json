@@ -1,0 +1,109 @@
+{
+ "ayrilan_kart": 38,
+ "kaynaklar": {
+  "WorldCover": {
+   "piksel_uyum": 0.201,
+   "kart_uyum": "9/38",
+   "kart_uyum_oran": 0.237,
+   "sinifa_gore_kart": {
+    "Çayır/otlak": "1/6",
+    "Tarım": "3/9",
+    "Çalılık": "0/2",
+    "Ağaç": "1/3",
+    "Çıplak": "1/2",
+    "Sulak alan": "0/7",
+    "Yapılaşmış": "3/9"
+   }
+  },
+  "tur0": {
+   "piksel_uyum": 0.564,
+   "kart_uyum": "18/38",
+   "kart_uyum_oran": 0.474,
+   "sinifa_gore_kart": {
+    "Çayır/otlak": "6/6",
+    "Tarım": "5/9",
+    "Çalılık": "1/2",
+    "Ağaç": "2/3",
+    "Çıplak": "0/2",
+    "Sulak alan": "1/7",
+    "Yapılaşmış": "3/9"
+   }
+  },
+  "tur1o (ölçüm)": {
+   "piksel_uyum": 0.682,
+   "kart_uyum": "26/38",
+   "kart_uyum_oran": 0.684,
+   "sinifa_gore_kart": {
+    "Çayır/otlak": "6/6",
+    "Tarım": "9/9",
+    "Çalılık": "1/2",
+    "Ağaç": "2/3",
+    "Çıplak": "1/2",
+    "Sulak alan": "4/7",
+    "Yapılaşmış": "3/9"
+   }
+  }
+ },
+ "worldcover_test_uyumu": {
+  "t26_tur0": {
+   "genel": 0.8364,
+   "miou": 0.5657,
+   "en_iyi_epoch": 46
+  },
+  "t26_tur1o": {
+   "genel": 0.8458,
+   "miou": 0.5476,
+   "en_iyi_epoch": 27
+  },
+  "t26_tur1": {
+   "genel": 0.8534,
+   "miou": 0.561,
+   "en_iyi_epoch": 20
+  }
+ },
+ "harita_degisimi": {
+  "degisen_piksel_oran": 0.0949,
+  "sinif_alani_ha": {
+   "Ağaç": {
+    "tur0": 2159,
+    "tur1": 1923,
+    "WorldCover": 2086
+   },
+   "Çalılık": {
+    "tur0": 699,
+    "tur1": 723,
+    "WorldCover": 549
+   },
+   "Çayır/otlak": {
+    "tur0": 7512,
+    "tur1": 7385,
+    "WorldCover": 7589
+   },
+   "Tarım": {
+    "tur0": 20466,
+    "tur1": 20869,
+    "WorldCover": 21208
+   },
+   "Yapılaşmış": {
+    "tur0": 4016,
+    "tur1": 3937,
+    "WorldCover": 3539
+   },
+   "Çıplak": {
+    "tur0": 834,
+    "tur1": 780,
+    "WorldCover": 657
+   },
+   "Su": {
+    "tur0": 3892,
+    "tur1": 3866,
+    "WorldCover": 4126
+   },
+   "Sulak alan": {
+    "tur0": 419,
+    "tur1": 513,
+    "WorldCover": 243
+   }
+  }
+ }
+}

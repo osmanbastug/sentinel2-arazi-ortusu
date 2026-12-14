@@ -1,0 +1,145 @@
+{
+ "A_ilk_masa_ayrilan": {
+  "kart": 38,
+  "kaynaklar": {
+   "WorldCover": {
+    "kart": "9/38",
+    "piksel": 0.201,
+    "sinifa_gore": {
+     "Çayır/otlak": "1/6",
+     "Tarım": "3/9",
+     "Çalılık": "0/2",
+     "Ağaç": "1/3",
+     "Çıplak": "1/2",
+     "Sulak alan": "0/7",
+     "Yapılaşmış": "3/9"
+    }
+   },
+   "tur0": {
+    "kart": "18/38",
+    "piksel": 0.564,
+    "sinifa_gore": {
+     "Çayır/otlak": "6/6",
+     "Tarım": "5/9",
+     "Çalılık": "1/2",
+     "Ağaç": "2/3",
+     "Çıplak": "0/2",
+     "Sulak alan": "1/7",
+     "Yapılaşmış": "3/9"
+    }
+   },
+   "tur1o": {
+    "kart": "26/38",
+    "piksel": 0.682,
+    "sinifa_gore": {
+     "Çayır/otlak": "6/6",
+     "Tarım": "9/9",
+     "Çalılık": "1/2",
+     "Ağaç": "2/3",
+     "Çıplak": "1/2",
+     "Sulak alan": "4/7",
+     "Yapılaşmış": "3/9"
+    }
+   },
+   "tur2o": {
+    "kart": "27/38",
+    "piksel": 0.72,
+    "sinifa_gore": {
+     "Çayır/otlak": "6/6",
+     "Tarım": "9/9",
+     "Çalılık": "1/2",
+     "Ağaç": "2/3",
+     "Çıplak": "2/2",
+     "Sulak alan": "4/7",
+     "Yapılaşmış": "3/9"
+    }
+   }
+  }
+ },
+ "B_ikinci_masa_ayrilan": {
+  "kart": 10,
+  "kaynaklar": {
+   "WorldCover": {
+    "kart": "2/10",
+    "piksel": 0.382,
+    "sinifa_gore": {
+     "Yapılaşmış": "2/9",
+     "Çayır/otlak": "0/1"
+    }
+   },
+   "tur1o": {
+    "kart": "5/10",
+    "piksel": 0.457,
+    "sinifa_gore": {
+     "Yapılaşmış": "5/9",
+     "Çayır/otlak": "0/1"
+    }
+   },
+   "tur2o": {
+    "kart": "7/10",
+    "piksel": 0.526,
+    "sinifa_gore": {
+     "Yapılaşmış": "6/9",
+     "Çayır/otlak": "1/1"
+    }
+   }
+  }
+ },
+ "worldcover_test_uyumu": {
+  "t26_tur0": 0.8364,
+  "t26_tur1o": 0.8458,
+  "t26_tur1": 0.8534,
+  "t26_tur2o": 0.849,
+  "t26_tur2": 0.8526
+ },
+ "en_iyi_epoch": {
+  "t26_tur0": 46,
+  "t26_tur1o": 27,
+  "t26_tur1": 20,
+  "t26_tur2o": 17,
+  "t26_tur2": 41
+ },
+ "tur1_tur2_degisen_oran": 0.0747,
+ "sinif_alani_ha": {
+  "Ağaç": {
+   "WorldCover": 2086,
+   "tur1": 1923,
+   "tur2": 2028
+  },
+  "Çalılık": {
+   "WorldCover": 549,
+   "tur1": 723,
+   "tur2": 694
+  },
+  "Çayır/otlak": {
+   "WorldCover": 7589,
+   "tur1": 7385,
+   "tur2": 7175
+  },
+  "Tarım": {
+   "WorldCover": 21208,
+   "tur1": 20869,
+   "tur2": 21052
+  },
+  "Yapılaşmış": {
+   "WorldCover": 3539,
+   "tur1": 3937,
+   "tur2": 3913
+  },
+  "Çıplak": {
+   "WorldCover": 657,
+   "tur1": 780,
+   "tur2": 793
+  },
+  "Su": {
+   "WorldCover": 4126,
+   "tur1": 3866,
+   "tur2": 3864
+  },
+  "Sulak alan": {
+   "WorldCover": 243,
+   "tur1": 513,
+   "tur2": 477
+  }
+ }
+}

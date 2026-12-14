@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sınıf rehberi · Haritanın hakemi ol</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<div class="rehber">
+  <div style="max-width:1400px;margin:0 auto">
+    <h1 style="margin:6px 0;font-size:24px">Sınıf rehberi</h1>
+    <p class="soluk" style="max-width:75ch">Bu alandan her sınıfın tipik örnekleri. Görüntüler Aralık 2025 – Kasım 2026 arasındaki altı iki aylık dönem, soldan sağa.
+      Grafikler yıl boyu yeşilliği (NDVI) gösterir: kalın çizgi sınıfın tipik eğrisi, gölge örneklerin ortadaki yarısı. Renkleri solgun çizgiler diğer sınıflar.</p>
+    <div class="kutu" id="kurallar"></div>
+  </div>
+  <div id="icerik"></div>
+</div>
+<script src="rehber.js"></script>
+<script>
+const R = window.REHBER, AY = ["Ara","Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas"];
+const W = 420, H = 230, x = j => 34 + j * (W - 44) / 23, y = d => (H - 22) - (Math.max(-0.3, Math.min(0.95, d)) + 0.3) / 1.25 * (H - 34);
+const cizgi = (d, renk, kal, op) => `<polyline points="${d.map((v, j) => x(j) + "," + y(v)).join(" ")}" fill="none" stroke="${renk}" stroke-width="${kal}" opacity="${op}"/>`;
+function grafik(s, ek) {
+  let g = `<rect width="${W}" height="${H}" fill="#191b1f" rx="4"/>`;
+  if (!ek) {
+    [-0.2, 0, 0.2, 0.4, 0.6, 0.8].forEach(t => g += `<line x1="30" x2="${W - 6}" y1="${y(t)}" y2="${y(t)}" stroke="#333"/><text x="26" y="${y(t) + 4}" fill="#a9adb8" font-size="11" text-anchor="end">${String(t).replace(".", ",")}</text>`);
+    AY.forEach((a, m) => g += `<text x="${x(m * 2)}" y="${H - 6}" fill="#a9adb8" font-size="11" text-anchor="middle">${a}</text>`);
+    R.siniflar.forEach(o => { if (o !== s) g += cizgi(o.medyan, o.renk, 1.5, .35); });
+    g += `<polygon points="${s.q75.map((v, j) => x(j) + "," + y(v)).join(" ")} ${s.q25.map((v, j) => x(j) + "," + y(v)).reverse().join(" ")}" fill="${s.renk}" opacity=".22"/>`;
+  }
+  g += cizgi(s.medyan, s.renk, ek ? 5 : 3.5, ek ? .6 : 1);
+  if (ek) g += cizgi(ek, "#ffd400", 5, 1);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.ad} yeşillik eğrisi">${g}</svg>`;
+}
+document.getElementById("nav").innerHTML = `<a href="#kurallar">Kurallar</a>` + R.siniflar.map((s, i) => `<a href="#s${i}"><span class="renk" style="background:${s.renk}"></span>${s.ad}</a>`).join("");
+document.getElementById("kurallar").innerHTML = `<h2 style="margin:0;font-size:19px">Karar kuralları</h2><ul style="max-width:85ch;margin:8px 0 0;padding-left:20px">${R.kurallar.map(k => `<li style="margin:6px 0">${k}</li>`).join("")}</ul>`;
+document.getElementById("icerik").innerHTML = R.siniflar.map((s, i) => `
+  <section class="kutu sinif" id="s${i}">
+    <div>
+      <h2><span class="renk" style="background:${s.renk}"></span>${s.ad}</h2>
+      <p>${s.tanim}</p><p><b>Grafikte:</b> ${s.grafik}</p><p><b>Görüntüde:</b> ${s.goruntu}</p>
+      ${grafik(s)}
+      <p class="soluk kucuk">Eğrisi en çok şunlara benzer: ${s.karisan.join(", ")}.</p>
+    </div>
+    <div>
+      ${s.ornekler.map((o, j) => `<div class="ornek"><img src="${o.resim}" alt="${s.ad} örneği ${j + 1}, altı dönem" loading="lazy">${grafik(s, o.egri)}</div>`).join("")}
+      <p class="soluk kucuk">Sarı çizgi örnek alanın sınırı. Küçük grafikte sarı, o örneğin kendi eğrisi.</p>
+    </div>
+  </section>`).join("");
+</script>
+</body>
+</html>
